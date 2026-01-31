@@ -23,12 +23,19 @@
 # misc
 .DS_Store
 *.pem
+*.log
+
+# editors
+.vscode/
+.idea/
 
 # debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.tsbuildinfo
+.eslintcache
 
 # env files (can opt-in for committing if needed)
 .env*
@@ -36,6 +43,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# turbopack / next tooling caches
+.turbo
+.swc
+
 # typescript
-*.tsbuildinfo
 next-env.d.ts
