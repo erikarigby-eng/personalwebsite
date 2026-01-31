@@ -1,65 +1,77 @@
-import Image from "next/image";
+import Link from "next/link";
+
+import { Hero } from "@/components/Hero";
+import { SectionHeader } from "@/components/SectionHeader";
+import { StoryCard } from "@/components/StoryCard";
+import { stories } from "@/data/stories";
 
 export default function Home() {
+  const featured = stories.slice(0, 3);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div>
+      <Hero
+        id="home"
+        className="scroll-mt-24"
+        headline="Erika Rigby"
+        subheadline="High-contrast, moody short fiction—crafted for late nights, bright mornings, and the in-between."
+        primaryHref="/short-stories"
+        primaryLabel="Read Short Stories"
+      />
+
+      <section
+        id="short-stories"
+        className="scroll-mt-24 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 motion-safe:animate-fade-up"
+      >
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeader
+            eyebrow="Featured"
+            title="Featured Short Stories"
+            description="A small selection of recent work—new worlds, familiar feelings."
+          />
+          <Link
+            href="/short-stories"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-4 py-2 text-sm font-semibold text-foreground transition hover:border-white/25 hover:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue2/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            View all
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((story) => (
+            <StoryCard key={story.slug} story={story} />
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="about"
+        className="scroll-mt-24 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 motion-safe:animate-fade-up"
+      >
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-12">
+            <SectionHeader
+              eyebrow="About"
+              title="A modern author portfolio, built for atmosphere."
+              description="I’m Erika. I read a lot, think a lot about stories, and probably overthink why certain books hit harder than others. I love YA, I love character-driven stories, and I’m really interested in the difference between how books are taught in school and how they feel when you read them on your own. Some books ask you to analyze first. Others ask you to care first. That difference matters to me."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <p className="mt-6 text-base leading-7 text-muted">
+              This space is where I talk about what I’m reading, what I’m writing,
+              and why stories still matter — especially when you’re a teenager and
+              everything feels a little too big already.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/short-stories"
+                className="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-black transition bg-gradient-to-r from-brand-purple2 to-brand-blue2 hover:from-brand-purple hover:to-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue2/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Explore stories
+              </Link>
+            </div>
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
