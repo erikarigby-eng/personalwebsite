@@ -54,3 +54,5 @@ npm run start
 
 - Newsletter form is **frontend-only** by design (no network calls).
 - Replace placeholder copy and story content as you publish real work.
+
+# personalwebsite
